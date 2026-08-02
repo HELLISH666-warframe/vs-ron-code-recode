@@ -1,0 +1,10 @@
+{
+	"displayName": "Certified-champion",
+	"difficulties": ["hard"],
+	"bpm": 190,
+	"icon": "shittle",
+	"color": "#00FF40",
+	"coopAllowed": true,
+	"opponentModeAllowed": true,
+	"customValues": {"noteSkins":["ron","default"]}
+}

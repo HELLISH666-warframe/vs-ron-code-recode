@@ -1,0 +1,10 @@
+{
+	"displayName": "Bleeding",
+	"difficulties": ["cool"],
+	"bpm": 200,
+	"icon": "dripron",
+	"color": "#000000",
+	"coopAllowed": false,
+	"opponentModeAllowed": false,
+	"customValues": {"noteSkins":["ronhell","default"]}
+}

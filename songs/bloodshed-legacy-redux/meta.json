@@ -1,0 +1,10 @@
+{
+	"displayName": "Bloodshed-legacy-redux",
+	"difficulties": ["hard"],
+	"bpm": 142,
+	"icon": "hahanotscary",
+	"color": "#FF0000",
+	"coopAllowed": true,
+	"opponentModeAllowed": true,
+	"customValues": {"noteSkins":["demon","default"]}
+}

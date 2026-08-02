@@ -1,0 +1,10 @@
+{
+	"displayName": "Pretty-wacky",
+	"difficulties": ["hard"],
+	"bpm": 130,
+	"icon": "douyhe",
+	"color": "#FFFFFF",
+	"coopAllowed": true,
+	"opponentModeAllowed": true,
+	"customValues": {"noteSkins":["default","default"]}
+}

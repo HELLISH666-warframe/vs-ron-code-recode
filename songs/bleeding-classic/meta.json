@@ -1,0 +1,10 @@
+{
+	"displayName": "Bleeding-classic",
+	"difficulties": ["hard"],
+	"bpm": 200,
+	"icon": "hellron-classic",
+	"color": "#010000",
+	"coopAllowed": true,
+	"opponentModeAllowed": true,
+	"customValues": {"noteSkins":["ronhell","default"]}
+}

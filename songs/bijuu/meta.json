@@ -1,0 +1,10 @@
+{
+	"displayName": "Bijuu",
+	"difficulties": ["hard"],
+	"bpm": 150,
+	"icon": "bijuuron",
+	"color": "#00B439",
+	"coopAllowed": true,
+	"opponentModeAllowed": true,
+	"customValues": {"noteSkins":["ron","default"]}
+}

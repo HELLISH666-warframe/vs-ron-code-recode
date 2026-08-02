@@ -1,0 +1,10 @@
+{
+	"displayName": "Trojan-virus-classic",
+	"difficulties": ["hard"],
+	"bpm": 160,
+	"icon": "ronpower-classic",
+	"color": "#C02078",
+	"coopAllowed": true,
+	"opponentModeAllowed": true,
+	"customValues": {"noteSkins":["ron","default"]}
+}

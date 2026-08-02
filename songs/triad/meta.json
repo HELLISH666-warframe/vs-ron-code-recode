@@ -1,0 +1,9 @@
+{
+	"displayName": "Triad",
+	"difficulties": ["hard"],
+	"bpm": 180,
+	"icon": "rewrite",
+	"color": "#9271FD",
+	"coopAllowed": true,
+	"opponentModeAllowed": true
+}

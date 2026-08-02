@@ -1,0 +1,10 @@
+{
+	"displayName": "Ron",
+	"difficulties": ["hard"],
+	"bpm": 170,
+	"icon": "ron",
+	"color": "#FFFF00",
+	"coopAllowed": true,
+	"opponentModeAllowed": true,
+	"customValues": {"noteSkins":["ron","default"]}
+}

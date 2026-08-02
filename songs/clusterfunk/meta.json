@@ -1,0 +1,10 @@
+{
+	"displayName": "Cluster-funk",
+	"difficulties": ["hard"],
+	"bpm": 140.0,
+	"icon": "gdron",
+	"color": "#FF00FF",
+    "coopAllowed": true,
+    "opponentModeAllowed": true,
+	"customValues": {"noteSkins":["ron","default"]}
+}

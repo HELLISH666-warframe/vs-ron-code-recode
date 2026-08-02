@@ -1,0 +1,10 @@
+{
+	"displayName": "Tutorial",
+	"difficulties": ["hard"],
+	"bpm": 100,
+	"needsVoices": false,
+	"icon": "gf",
+	"color": "#FF0059",
+	"coopAllowed": true,
+	"opponentModeAllowed": true
+}

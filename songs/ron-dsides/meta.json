@@ -1,0 +1,11 @@
+{
+	"displayName": "Ron-dsides",
+	"difficulties": ["hard"],
+	"bpm": 181,
+	"needsVoices": false,
+	"icon": "ron-dsides",
+	"color": "#9933CC",
+	"coopAllowed": true,
+	"opponentModeAllowed": true,
+	"customValues": {"noteSkins":["conall","default"]}
+}
