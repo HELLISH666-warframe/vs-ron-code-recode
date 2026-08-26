@@ -24,7 +24,7 @@ function stepHit(curStep:Int) {
 		FlxG.camera.flash(FlxColor.WHITE, 1);
 		FlxTween.tween(stage.getSprite("firebg"), {alpha: 1}, 1, {ease: FlxEase.circOut});
 		FlxTween.angle(stage.getSprite("satan"), 0, 359.99, 0.75, {type: FlxTween.LOOPING});
-		case 544: defaultCamZoom = 0.8;
+		case 544:defaultCamZoom = 0.8;
 		FlxG.camera.flash(FlxColor.WHITE, 1);
 		FlxTween.tween(stage.getSprite("firebg"), {alpha: 0}, 1, {ease: FlxEase.circOut});
 		FlxTween.cancelTweensOf(stage.getSprite("satan"));
@@ -39,6 +39,11 @@ function stepHit(curStep:Int) {
 		FlxG.camera.flash(FlxColor.WHITE, 1);
 		FlxTween.tween(stage.getSprite("firebg"), {alpha: 1}, 1, {ease: FlxEase.circOut});
 		FlxTween.angle(stage.getSprite("satan"), 0, 359.99, 0.75, {type: FlxTween.LOOPING});
+
+		strumLines.members[1].forEach((a) -> {a.x-=320;a.y=40;});
+		strumLines.members[0].forEach((a) -> {a.alpha=0;});
+		/*remove(boyfriend);
+		add(boyfriend).camera=camHUD;*/
 		case 1056:defaultCamZoom = 0.65;
 		case 1184:defaultCamZoom = 0.8;
 		FlxG.camera.flash(FlxColor.WHITE, 1);
@@ -47,6 +52,8 @@ function stepHit(curStep:Int) {
 		FlxTween.tween(stage.getSprite("firebg"), {alpha: 0}, 1, {ease: FlxEase.circOut});
 		FlxTween.cancelTweensOf(stage.getSprite("satan"));
 		FlxTween.angle(stage.getSprite("satan"), 0, stage.getSprite("satan").angle+359.99, 3, {ease: FlxEase.circOut});
+		strumLines.members[1].forEach((a) -> {a.x+=320;a.y=50;});
+		strumLines.members[0].forEach((a) -> {a.alpha=1;});
 		case 1185:boyfriend.color = 0xFFBD7F77;
 	}
 }

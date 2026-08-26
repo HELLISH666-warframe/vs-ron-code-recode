@@ -1,21 +1,33 @@
 var rain = new CustomShader("rain");
 var time:Float = 0;
-var funnyDSidesSpin:Bool = false;
-function postCreate() if (FlxG.random.int(1, 1000) == 69) iconP2.setIcon('peak-dsides');
+var funnyDSidesSpin = false;
+
+introLength = 1;
+function onCountdown(event) event.cancel();
+
+function postCreate() {if (FlxG.random.int(1, 1000) == 69) iconP2.setIcon('peak-dsides');
+	camHUD.alpha=0.001;
+}
 function update(elapsed:Float) {		
     if (funnyDSidesSpin) iconP2.angle += 180*elapsed;
     time += elapsed;
 	rain.iTime = time;
 }
-function onDadHit(e) if (funnyDSidesSpin) dad.angle = FlxG.random.int(0,359);
+function onDadHit(e) if (funnyDSidesSpin) {dad.angle = FlxG.random.int(0,359);
+	cpuStrums.members[e.direction].angle = FlxG.random.int(0,359);
+	}
 function stepHit(){
 	switch(curStep){
+		case 128:FlxTween.tween(camHUD, {alpha: 1}, 0.8, {ease: FlxEase.expoOut});
+		case 240:FlxTween.tween(camHUD, {alpha: 0.6}, 1, {ease: FlxEase.expoOut});
+		case 256:camHUD.alpha=1;
 		case 768:
 		funnyDSidesSpin = true;
 		case 1037:
 		funnyDSidesSpin = false;
 		FlxTween.tween(dad, {angle: Math.floor(dad.angle/360)*360}, 0.8, {ease: FlxEase.expoOut});
 		FlxTween.tween(iconP2, {angle: Math.floor(iconP2.angle/360)*360}, 0.8, {ease: FlxEase.expoOut});
+		strumLines.members[0].forEach((a) -> {FlxTween.tween(a,{angle:0},0.3,{ease:FlxEase.quadInOut});});
 		case 1315:
 		if (FlxG.save.data.rain) {FlxG.camera.addShader(rain);
 			rain.zoom = 35; rain.raindropLength = 0.075; rain.opacity = 0.2;}
@@ -30,6 +42,8 @@ function stepHit(){
 		fxtwo.camera = camHUD;
 		add(fxtwo);
 		FlxG.camera.flash(FlxColor.WHITE, 1, null, true);
+
+		for(i in [dad,gf,boyfriend])i.color=0xFFdbcfb3;
 
 		for(i in [stage.getSprite("conall_sky"),stage.getSprite("conall_bgBehind"),
 			stage.getSprite("conall_bg"),stage.getSprite("conall_bucket")]) i.destroy();

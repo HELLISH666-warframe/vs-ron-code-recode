@@ -10,7 +10,6 @@ glitch.iTime=0;
 var chrom = new CustomShader("chromatic aberration");
 var rain = new CustomShader("rain");
 var underWater = false;
-var ayo = true;
 
 public function water() {
 	underWater=!underWater;
@@ -31,7 +30,6 @@ public function water() {
 	else{
 		FlxTween.cancelTweensOf(street, ['alpha']);
 		FlxG.camera.removeShader(ray);
-		window.frameRate=Options.framerate;
 		boyfriend.cameraOffset.y+=90;
 		dad.cameraOffset.y+=90;
 		for(i in [scoreTxt,accuracyTxt,missesTxt,healthBarBG1,healthBarBG2,iconP1,iconP2])
@@ -88,7 +86,7 @@ function darkness()
 		truefog.visible = true;
 		add(fog);
 		fog.color = 0xFF77ADFF;
-		FlxG.camera.flash(0xFF000000, 1, null, true);
+		FlxG.camera.flash(FlxColor.WHITE, 1, null, true);
 		dad.color = 0xFF000000;
 		boyfriend.color = 0xFF000000;
 		truefog.color = 0xFFFFFFFF;
@@ -104,6 +102,8 @@ function darkness()
 			
 		gf.alpha = 0.75;
 		new FlxTimer().start(0.02, ()->{gf.color = 0xFF000000;});
+
+		rain.zoom = 40;rain.raindropLength = 0.1;rain.opacity = 0.25;
 	}
 	else
 	{
@@ -119,6 +119,7 @@ function darkness()
 			FlxTween.color(i, (Conductor.crochet/2000), 0xFF000000, 0xFFdbcfb3, {ease: FlxEase.circOut});
 
 		street.alpha = hillfront.alpha = mountains.alpha = gf.alpha = 1;
+		rain.zoom = 32;rain.raindropLength = 0.03;rain.opacity = 0.125;
 	}
 }
 
@@ -132,7 +133,7 @@ function underwater()
 	underwater.visible = !underwater.visible;
 }
 
-function update(elapsed) 
+function update60(elapsed) 
 {
 	time += elapsed;
 	chrom.data.rOffset.value = [0.005*Math.sin(time)];
@@ -142,7 +143,6 @@ function update(elapsed)
 	ray.iTime+=elapsed;
 
 	if (underWater) {
-	window.frameRate = 60;
 	//underwater.y -= FlxMath.bound(Math.sin(elapsed)/6,-400,100);
 	boyfriend.y += Math.sin(curStep/6)/2;
 	dad.y -= Math.sin(curStep/6)/2;
@@ -153,10 +153,6 @@ function update(elapsed)
 	for (i in 0...8) {strumLineNotes[i].y += Math.sin((curStep+i*2)/4)/2;
 	}
 	}
-}
-
-function destroy() {
-	window.frameRate=Options.framerate;
 }
 
 function beatHit(){
@@ -170,25 +166,6 @@ function beatHit(){
 				FlxTween.tween(cpuStrums.members[i], {angle: curBeat % 8 == 4?-360:360}, 0.4*(i+1), {ease: FlxEase.circOut});
 				FlxTween.tween(playerStrums.members[i], {angle: curBeat % 8 == 4?-360:360}, 0.5*(i+1), {ease: FlxEase.circOut});
 			}
-		}
-	}
-	if(ayo&&curBeat>-1){
-		if (curBeat % 4 == 0) {
-			for(i in 0...8){
-			FlxTween.cancelTweensOf(strumLineNotes[i],['x','y','angle']);
-			strumLineNotes[0].y=strumLineNotes[3].y=strumLineNotes[4].y=strumLineNotes[7].y=150;
-			strumLineNotes[1].y=strumLineNotes[2].y=strumLineNotes[5].y=strumLineNotes[6].y=100;
-			FlxTween.tween(strumLineNotes[i], {y:50,angle:0,x:defaultStrumX[i]}, 0.7, {ease: FlxEase.backOut});
-			}
-			strumLineNotes[4].x-=35;
-			strumLineNotes[5].x-=25;
-			strumLineNotes[6].x+=25;
-			strumLineNotes[7].x+=35;
-			
-			strumLineNotes[4].angle=-30;
-			strumLineNotes[5].angle=-25;
-			strumLineNotes[6].angle=25;
-			strumLineNotes[7].angle=30;
 		}
 	}
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE codename-engine-stage>
-<stage zoom="0.8" folder="stages/streetdsides">
+<stage zoom="0.8" folder="stages/streetdsides" startCamPosX="474" startCamPosY="534.5">
    	<sprite name="conall_sky" x="-70" y="-10" sprite="conall_sky" scroll="0.1" scale="2"/>
    	<sprite name="conall_bgBehind" x="-70" y="-10" sprite="conall_bgBehind" scrollx="0.7" scrolly="1" scale="2"/>
    	<sprite name="conall_bg" x="-70" y="-10" sprite="conall_bg" scroll="1" antialiasing="true" scale="2"/>

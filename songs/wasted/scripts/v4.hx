@@ -20,9 +20,13 @@ function beatHit(curBeat) {
 			}
 		}
 	}
+	switch(curBeat){
+		case 48:camSpeed = 8;
+	}
 }
 function postCreate() {
 	for (i in cpuStrums.members) i.noteAngle=0;
 	for (i in playerStrums.members) i.noteAngle=0;
+	camSpeed = 8;
 }
 function onPostNoteCreation(e) e.note.forceIsOnScreen = true;
