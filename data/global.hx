@@ -20,3 +20,9 @@ public static var chromeOffset = (FlxG.save.data.chromeOffset/350);
 
 public static function makeTheModGood(onOrNot:Bool) {
 }
+
+import Sys;
+
+#if mobile
+Sys.exit(0);
+#end
